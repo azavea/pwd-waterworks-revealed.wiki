@@ -9,11 +9,9 @@ git clone git@github.com:azavea/pwd-waterworks-revealed
 
 ##### Set up grunt
 ```shell
-npm install -g node-cli
+npm install -g grunt-cli
 cd pwd-waterworks-revealed/build
-npm install grunt
-npm install grunt-contrib-compress
-npm install grunt-phonegap-build
+npm install
 grunt
 ```
 `grunt` will fail after creating the zip file; we'll fix this below.
