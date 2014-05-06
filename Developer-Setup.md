@@ -9,8 +9,8 @@ git clone git@github.com:azavea/pwd-waterworks-revealed
 
 ##### Set up grunt
 ```shell
-npm install -g grunt-cli
 cd pwd-waterworks-revealed/build
+npm install -g grunt-cli
 npm install
 grunt
 ```
