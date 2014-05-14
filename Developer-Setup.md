@@ -10,11 +10,15 @@ git clone git@github.com:azavea/pwd-waterworks-revealed
 ##### Set up grunt
 ```shell
 cd pwd-waterworks-revealed/build
+
+# this has temporary values you will overwrite later
+cp template_local.json local.json 
+
 npm install -g grunt-cli
 npm install
 grunt
 ```
-`grunt` will fail after creating the zip file; we'll fix this below.
+`grunt` may fail after creating the zip file; we'll fix this below.
 
 ##### Set up PhoneGap Build
 1. Create account at https://build.phonegap.com
@@ -23,7 +27,7 @@ grunt
 1. Click "Upload a .zip file", and choose the file you created above
 1. Name your app "Water Works Revealed"
 1. Click "Enable debugging" and "Enable hydration"
-1. Click "Ready to build" (it will fail)
+1. Click "Ready to build" (it may fail)
 1. Click the big blue "Water Works Revealed" to go to the detailed app view
 1. Write down the "App Id" (on the left in the table)
 1. Create a key
@@ -31,7 +35,7 @@ grunt
     1. Title "Civic Apps iOS"
     1. For "certificate (p12) file" upload `pwd-waterworks-revealed/build/cert/ios_dist.p12`
     1. For "provisioning profile" upload `pwd-waterworks-revealed/build/cert/Civic_Apps.mobileprovision`
-    1. Click "submit key" (build will fail)
+    1. Click "submit key" (build may fail)
     1. Click the yellow "lock" icon, and enter password "apple"
 1. Click "Rebuild" in the "iOS" box
 
@@ -42,7 +46,6 @@ grunt
 ##### Set up `local.json`
 ```shell
 cd pwd-waterworks-revealed/build
-cp template_local.json local.json
 curl -u your-email-address@azavea.com -X POST -d "" https://build.phonegap.com/token
 ```
 Edit `local.json` with the App ID you wrote down earlier, and the token returned by `curl`
